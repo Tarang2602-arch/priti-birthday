@@ -16,13 +16,13 @@
 /* VOICE  occasion: warm, a bit silly, a lot of love. Written like Tarang talks.
    IDEA   a bouquet of hara phool and pila phool, the same thing she sends on our big days
    PICTURE drawn green leaves and yellow flowers framing her own photos, polaroid style
-   COLOUR deep leaf green ground, lemon yellow, white paper, a little pink for love
+   COLOUR berry-rose gradient ground with gold sparkle, lemon yellow, white paper, green only on leaves
    TYPE   Fraunces for the big words, Caveat for handwriting, Nunito to read
    LAYOUT hero = name + two polaroids (green outfit, yellow roses); then letter, her things, photo wall, Friends, sign-off */
-:root{--leaf:#14512f;--leaf2:#1d6b40;--leaf3:#2f8a55;--lemon:#ffd23f;--lemon2:#fff3b8;--orange:#e8890c;--pink:#ff6f96;--ink:#1d2a20;--paper:#ffffff;--soft:#5a6b5e;color-scheme:light}
+:root{--leaf:#6a1850;--leaf2:rgba(255,255,255,.12);--leaf3:#b0346f;--sky:linear-gradient(135deg,#4f1240 0%,#8e2563 50%,#d24f78 100%);--spark:radial-gradient(rgba(255,226,140,.45) 1px,transparent 1.6px);--lemon:#ffd23f;--lemon2:#fff3b8;--orange:#e8890c;--pink:#ff6f96;--ink:#1d2a20;--paper:#ffffff;--soft:#5a6b5e;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--leaf);color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#4f1240;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer}
 h1,h2{font-family:"Fraunces",Georgia,serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
@@ -32,7 +32,7 @@ h2{font-size:clamp(32px,5vw,50px)}
 .wrap{max-width:1180px;margin:0 auto}
 
 /* gate */
-#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,var(--leaf3),var(--leaf) 70%);display:grid;place-items:center;padding:24px;text-align:center;color:#fff;transition:opacity .8s,visibility .8s}
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 38%,rgba(255,210,63,.28),transparent 45%),var(--sky);display:grid;place-items:center;padding:24px;text-align:center;color:#fff;transition:opacity .8s,visibility .8s}
 #gate.gone{opacity:0;visibility:hidden}
 #gate svg{width:min(260px,62vw);height:auto}
 #gate p{font-family:"Caveat",cursive;font-size:clamp(28px,6vw,40px);margin:8px 0 22px;color:var(--lemon2)}
@@ -87,7 +87,7 @@ h2{font-size:clamp(32px,5vw,50px)}
 .shot:hover{transform:rotate(0) scale(1.02)}
 .shot img{width:100%;border-radius:2px}
 .shot span{display:block;font-family:"Caveat",cursive;font-size:23px;line-height:1.15;padding:8px 4px 6px;color:var(--ink)}
-#lb{position:fixed;inset:0;z-index:40;background:rgba(8,30,16,.93);display:none;place-items:center;padding:16px}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(40,8,30,.94);display:none;place-items:center;padding:16px}
 #lb.on{display:grid}
 #lb figure{margin:0;max-width:min(900px,100%);text-align:center}
 #lb img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
@@ -110,7 +110,7 @@ h2{font-size:clamp(32px,5vw,50px)}
 /* finale */
 .finale{color:#fff;text-align:center;position:relative;overflow:hidden}
 .finale h2{font-size:clamp(40px,7vw,80px);color:var(--lemon)}
-.finale p{max-width:640px;margin:18px auto;color:#e1efe5;font-size:19px}
+.finale p{max-width:640px;margin:18px auto;color:#fbe3ee;font-size:19px}
 .finale .from{font-family:"Caveat",cursive;font-size:clamp(34px,5vw,46px);color:#fff;margin-top:30px;line-height:1.1}
 .cakebox{margin:34px auto 6px;max-width:520px;background:var(--leaf2);border-radius:28px;padding:26px 18px 30px}
 .finale .ask{font-family:"Caveat",cursive;font-size:clamp(28px,4.4vw,36px);line-height:1.15;color:var(--lemon2);margin:0 auto 6px}
@@ -127,12 +127,18 @@ h2{font-size:clamp(32px,5vw,50px)}
 @keyframes smoke{0%{opacity:.85;transform:translateY(0)}100%{opacity:0;transform:translateY(-46px)}}
 .finale .done{font-family:"Caveat",cursive;font-size:clamp(34px,5vw,44px);color:var(--lemon);margin:16px 0 0;line-height:1.1}
 .done[hidden]{display:none}
-.again{background:none;border:0;color:#cfe6d6;text-decoration:underline;font-size:15px;min-height:44px;margin-top:6px}
+.again{background:none;border:0;color:#fbd3e4;text-decoration:underline;font-size:15px;min-height:44px;margin-top:6px}
 .again[hidden]{display:none}
-footer{background:#0d3a21;color:#bfd8c6;font-size:15px;padding:22px max(5vw,16px) 96px;text-align:center}
+footer{background:#3a0d2e;color:#f0c9dc;font-size:15px;padding:22px max(5vw,16px) 96px;text-align:center}
 footer b{color:var(--lemon2)}
 footer a{color:var(--lemon)}
 
+.hero{background:radial-gradient(circle at 88% 18%,rgba(255,210,63,.3),transparent 38%),var(--spark) 0 0/28px 28px,var(--sky)}
+.things{background:var(--spark) 0 0/34px 34px,linear-gradient(170deg,#7a1d5a,#4f1240)}
+.finale{background:radial-gradient(circle at 50% 60%,rgba(255,210,63,.22),transparent 45%),var(--spark) 0 0/28px 28px,linear-gradient(180deg,#8e2563,#4f1240)}
+.card{border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(2px)}
+.cakebox{border:1px solid rgba(255,255,255,.2)}
+.things .intro,.card p{color:#fbe3ee}
 /* music bar */
 #bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:10px;background:#fff;color:var(--leaf);border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 24px)}
 #bar.on{display:flex}
@@ -275,7 +281,7 @@ footer a{color:var(--lemon)}
    <button class="cake" id="cake" aria-label="Birthday cake with five candles. Tap to blow them out.">
     <svg id="cakeSvg" viewBox="0 -10 300 270" aria-hidden="true">
      <defs><radialGradient id="fg"><stop offset="0" stop-color="#ffe680" stop-opacity=".9"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient></defs>
-     <ellipse cx="150" cy="240" rx="138" ry="16" fill="#0f3d23"/>
+     <ellipse cx="150" cy="240" rx="138" ry="16" fill="#3a0d2e" opacity=".5"/>
      <ellipse cx="150" cy="234" rx="132" ry="15" fill="#ffffff"/>
      <rect x="38" y="150" width="224" height="84" rx="12" fill="#ff8fab"/>
      <rect x="200" y="150" width="62" height="84" rx="12" fill="#e9708f" opacity=".55"/>
