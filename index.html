@@ -112,7 +112,23 @@ h2{font-size:clamp(32px,5vw,50px)}
 .finale h2{font-size:clamp(40px,7vw,80px);color:var(--lemon)}
 .finale p{max-width:640px;margin:18px auto;color:#e1efe5;font-size:19px}
 .finale .from{font-family:"Caveat",cursive;font-size:clamp(34px,5vw,46px);color:#fff;margin-top:30px;line-height:1.1}
-.wish{margin-top:22px}
+.cakebox{margin:34px auto 6px;max-width:520px;background:var(--leaf2);border-radius:28px;padding:26px 18px 30px}
+.finale .ask{font-family:"Caveat",cursive;font-size:clamp(28px,4.4vw,36px);line-height:1.15;color:var(--lemon2);margin:0 auto 6px}
+.cake{background:none;border:0;padding:0;display:block;margin:0 auto 14px;width:min(320px,78vw)}
+.cake svg{width:100%;height:auto;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .16s ease-in-out infinite alternate}
+.flame:nth-of-type(2n){animation-duration:.21s}
+@keyframes flick{to{transform:scale(.88,1.1) rotate(3deg)}}
+.glow{transition:opacity .4s}
+.out .flame{animation:none;opacity:0;transform:scale(.1);transition:opacity .35s,transform .35s}
+.out .glow{opacity:0}
+.smoke{opacity:0;transform-box:fill-box}
+.out .smoke{animation:smoke 2.4s ease-out forwards}
+@keyframes smoke{0%{opacity:.85;transform:translateY(0)}100%{opacity:0;transform:translateY(-46px)}}
+.finale .done{font-family:"Caveat",cursive;font-size:clamp(34px,5vw,44px);color:var(--lemon);margin:16px 0 0;line-height:1.1}
+.done[hidden]{display:none}
+.again{background:none;border:0;color:#cfe6d6;text-decoration:underline;font-size:15px;min-height:44px;margin-top:6px}
+.again[hidden]{display:none}
 footer{background:#0d3a21;color:#bfd8c6;font-size:15px;padding:22px max(5vw,16px) 96px;text-align:center}
 footer b{color:var(--lemon2)}
 footer a{color:var(--lemon)}
@@ -174,7 +190,7 @@ footer a{color:var(--lemon)}
    <use href="#fl" x="165" y="85" width="62" height="62"/>
    <path d="M95 175h70l-12 60h-46z" fill="#ff6f96"/><path d="M95 175h70l-3 14H98z" fill="#ff94b0"/>
   </svg>
-  <p>Priti, someone sent you flowers this time</p>
+  <p>Priti, we made you a little something</p>
   <button class="btn" id="open">Open your surprise</button>
   <small>Turn your sound on 🔊</small>
  </div>
@@ -252,9 +268,33 @@ footer a{color:var(--lemon)}
 <section class="band finale">
  <div class="wrap">
   <h2>Happy Birthday, Priti Ji!</h2>
-  <p>Thank you for the flowers on our big day, for the advice, for the food, for the plans, and mostly for just being you. This year we hope you get back even half of the love you give everyone around you. That alone would be a lot.</p>
-  <p>Have the best birthday. Lots of Chinese food, a big glass of Lemon Iced Tea, and zero planning. We love you!</p>
-  <button class="btn wish" id="wish">Make a wish 🌼</button>
+  <p>Thank you for every career pep talk, every plate of Chinese food you've fed us, every plan you made so the rest of us didn't have to think, and for always picking up when we call. You make Canada feel a little more like home. This year we hope life treats you exactly the way you treat people: kindly, generously, and with extra Lemon Iced Tea.</p>
+  <p>Have the best birthday. Eat something amazing, laugh till your stomach hurts, and plan absolutely nothing today. We love you!</p>
+  <div class="cakebox">
+   <p class="ask" id="ask">Okay Priti, close your eyes and make a wish. A big one.</p>
+   <button class="cake" id="cake" aria-label="Birthday cake with five candles. Tap to blow them out.">
+    <svg id="cakeSvg" viewBox="0 -10 300 270" aria-hidden="true">
+     <defs><radialGradient id="fg"><stop offset="0" stop-color="#ffe680" stop-opacity=".9"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient></defs>
+     <ellipse cx="150" cy="240" rx="138" ry="16" fill="#0f3d23"/>
+     <ellipse cx="150" cy="234" rx="132" ry="15" fill="#ffffff"/>
+     <rect x="38" y="150" width="224" height="84" rx="12" fill="#ff8fab"/>
+     <rect x="200" y="150" width="62" height="84" rx="12" fill="#e9708f" opacity=".55"/>
+     <path d="M38 162c0-8 6-12 12-12h200c6 0 12 4 12 12v8c-8 0-8 14-16 14s-8-12-16-12-8 18-16 18-8-14-16-14-8 10-16 10-8-16-16-16-8 14-16 14-8-10-16-10-8 16-16 16-8-14-16-14-8 10-16 10-8-12-16-12-8 10-16 10-8-12-16-12z" fill="#fff"/>
+     <g fill="#ffd23f"><circle cx="70" cy="206" r="6"/><circle cx="110" cy="214" r="6"/><circle cx="150" cy="206" r="6"/><circle cx="190" cy="214" r="6"/><circle cx="230" cy="206" r="6"/></g>
+     <rect x="72" y="94" width="156" height="62" rx="10" fill="#fff3b8"/>
+     <rect x="186" y="94" width="42" height="62" rx="10" fill="#f2d97a" opacity=".6"/>
+     <path d="M72 104c0-6 4-10 10-10h136c6 0 10 4 10 10v4c-6 0-6 12-12 12s-6-10-12-10-6 14-12 14-6-12-12-12-6 8-12 8-6-12-12-12-6 12-12 12-6-8-12-8-6 10-12 10-6-10-12-10-6 8-12 8-6-10-12-10z" fill="#ff8fab"/>
+     <use href="#fl" x="88" y="122" width="26" height="26"/><use href="#bud" x="137" y="124" width="26" height="26"/><use href="#fl" x="186" y="122" width="26" height="26"/>
+     <rect x="99" y="52" width="10" height="44" rx="3" fill="#ff6f96"/><path d="M99 62l10-6M99 74l10-6M99 86l10-6" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M104 52v-6" stroke="#5a4636" stroke-width="2"/><rect x="122" y="52" width="10" height="44" rx="3" fill="#3a86ff"/><path d="M122 62l10-6M122 74l10-6M122 86l10-6" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M127 52v-6" stroke="#5a4636" stroke-width="2"/><rect x="145" y="52" width="10" height="44" rx="3" fill="#ffd23f"/><path d="M145 62l10-6M145 74l10-6M145 86l10-6" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M150 52v-6" stroke="#5a4636" stroke-width="2"/><rect x="168" y="52" width="10" height="44" rx="3" fill="#6cc04a"/><path d="M168 62l10-6M168 74l10-6M168 86l10-6" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M173 52v-6" stroke="#5a4636" stroke-width="2"/><rect x="191" y="52" width="10" height="44" rx="3" fill="#ff6f96"/><path d="M191 62l10-6M191 74l10-6M191 86l10-6" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M196 52v-6" stroke="#5a4636" stroke-width="2"/>
+     <path class="smoke" d="M104 44c-6-8 6-12 0-20s6-12 0-18" stroke="#dfe8e2" stroke-width="3" fill="none" stroke-linecap="round" style="animation-delay:0.00s"/><path class="smoke" d="M127 44c-6-8 6-12 0-20s6-12 0-18" stroke="#dfe8e2" stroke-width="3" fill="none" stroke-linecap="round" style="animation-delay:0.08s"/><path class="smoke" d="M150 44c-6-8 6-12 0-20s6-12 0-18" stroke="#dfe8e2" stroke-width="3" fill="none" stroke-linecap="round" style="animation-delay:0.16s"/><path class="smoke" d="M173 44c-6-8 6-12 0-20s6-12 0-18" stroke="#dfe8e2" stroke-width="3" fill="none" stroke-linecap="round" style="animation-delay:0.24s"/><path class="smoke" d="M196 44c-6-8 6-12 0-20s6-12 0-18" stroke="#dfe8e2" stroke-width="3" fill="none" stroke-linecap="round" style="animation-delay:0.32s"/>
+     <circle class="glow" cx="104" cy="32" r="18" fill="url(#fg)"/><path class="flame" d="M104 18c6 8 8 13 8 18a8 8 0 0 1-16 0c0-5 2-10 8-18z" fill="#ffb627"/><circle class="glow" cx="127" cy="32" r="18" fill="url(#fg)"/><path class="flame" d="M127 18c6 8 8 13 8 18a8 8 0 0 1-16 0c0-5 2-10 8-18z" fill="#ffb627"/><circle class="glow" cx="150" cy="32" r="18" fill="url(#fg)"/><path class="flame" d="M150 18c6 8 8 13 8 18a8 8 0 0 1-16 0c0-5 2-10 8-18z" fill="#ffb627"/><circle class="glow" cx="173" cy="32" r="18" fill="url(#fg)"/><path class="flame" d="M173 18c6 8 8 13 8 18a8 8 0 0 1-16 0c0-5 2-10 8-18z" fill="#ffb627"/><circle class="glow" cx="196" cy="32" r="18" fill="url(#fg)"/><path class="flame" d="M196 18c6 8 8 13 8 18a8 8 0 0 1-16 0c0-5 2-10 8-18z" fill="#ffb627"/>
+     <path class="flame" d="M104 28c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b8"/><path class="flame" d="M127 28c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b8"/><path class="flame" d="M150 28c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b8"/><path class="flame" d="M173 28c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b8"/><path class="flame" d="M196 28c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b8"/>
+    </svg>
+   </button>
+   <button class="btn" id="wish">I made my wish. Blow the candles! 🎂</button>
+   <p class="done" id="done" hidden>Wish sent. It's coming true 💛</p>
+   <button class="again" id="again" hidden>Light the candles again</button>
+  </div>
   <p class="from">With love,<br>Tarang Krishna Bhatt/Mehta</p>
  </div>
 </section>
@@ -290,7 +330,7 @@ const things=[
  ['plan','The planner','Give her one free weekend and she\'ll come back with an itinerary, a backup plan, and a backup for the backup.'],
  ['tea','Lemon Iced Tea forever','Her one true love. If you spot a Lemon Iced Tea on the table, Priti is definitely nearby.'],
  ['soul','A genuinely good soul','Shows up before you ask. Helps without keeping score. That kind of heart is rare, and we see it.'],
- ['flower','The flower sender','She sends flowers on your big days just to make them extra special. Today it\'s our turn to send some back.']
+ ['flower','Krishna\'s favourite person','Krishna lights up every time your name comes up. Honestly, same. You\'re family now. No returns, no exchange.']
 ];
 $('#things').innerHTML=things.map(t=>`<div class="card">${icons[t[0]]}<div><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p></div></div>`).join('');
 
@@ -304,7 +344,7 @@ const photos=[
  ['p2','Fall walk with the gang, and Priti on selfie duty as always','Group selfie in a park full of autumn leaves'],
  ['p6','Sash on. Runway mode.','Priti in a pink dress wearing a happy birthday sash in a restaurant'],
  ['p4','Scarf, shades, peace sign. Iconic.','Priti in a scarf and sunglasses with a friend on a bridge by the water'],
- ['p8','Pila phool for the one who always brings flowers','Priti in a red convocation gown holding yellow roses'],
+ ['p8','Convocation day. So, so proud of you.','Priti in a red convocation gown holding yellow roses'],
  ['p10','Hara phool. Need we say more?','Priti in a green lehenga in a garden']
 ];
 $('#wall').innerHTML=photos.map((p,i)=>`<button class="shot" data-i="${i}"><img src="photos/${p[0]}.jpg" alt="${esc(p[2])}" loading="lazy"><span>${esc(p[1])}</span></button>`).join('');
@@ -379,7 +419,12 @@ const tag=document.createElement('script');tag.src='https://www.youtube.com/ifra
 /* ---------- interactions ---------- */
 $('#open').onclick=()=>{$('#gate').classList.add('gone');try{playHB()}catch(e){}$('#bar').classList.add('on');burst(innerWidth/2,innerHeight*.45,160);setTimeout(()=>rain(70),600)};
 $('#chant').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,90)};
-$('#wish').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top,140);rain(60);e.currentTarget.textContent='Wish sent. It\'s coming true 💛'};
+const blow=()=>{const c=$('#cakeSvg');if(c.classList.contains('out'))return;c.classList.add('out');
+ const r=$('#cake').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.2,170);setTimeout(()=>rain(70),300);
+ try{if(ac){const t=ac.currentTime+.05;[72,76,79,84,88].forEach((n,i)=>tone(t+i*.1,n,.35,.22))}}catch(e){}
+ $('#ask').textContent='Yaaay! Happy Birthday, Priti! 🎉';$('#wish').hidden=true;$('#done').hidden=false;$('#again').hidden=false};
+$('#wish').onclick=blow;$('#cake').onclick=blow;
+$('#again').onclick=()=>{$('#cakeSvg').classList.remove('out');$('#ask').textContent='Okay Priti, close your eyes and make a wish. A big one.';$('#wish').hidden=false;$('#done').hidden=true;$('#again').hidden=true};
 }
 </script>
 </body>
