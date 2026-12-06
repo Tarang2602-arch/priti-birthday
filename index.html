@@ -158,6 +158,35 @@ footer a{color:var(--lemon)}
  .grid{grid-template-columns:minmax(0,1fr)}
  .stamp{width:84px;right:-6px;top:-30px}
 }
+@media print{
+ @page{size:A4;margin:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+ html,body{background:#3a0d2e}
+ #gate,#bar,#fx,#lb,.yt,.note,#wish,.again,.chant small,.gif iframe,.gal .intro{display:none!important}
+ .ponly{display:block!important}
+ .hero,.letter-band,.things,.friends{min-height:297mm}
+ .hero{display:flex;flex-direction:column;justify-content:space-between}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:18px;width:100%}
+ .hero h1{font-size:64px}
+ .pics{height:150mm;max-width:170mm;width:100%;margin:0 auto}
+ .pol,.shot{box-shadow:none!important;transform:none}
+ .pol.a{transform:rotate(-5deg)}.pol.b{transform:rotate(4deg)}
+ .letter{box-shadow:none;border:1px solid #eadf9f}
+ .letter-band,.things,.gal,.friends,.finale{break-before:page}
+ .gal{min-height:891mm}
+ .wall{columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7mm}
+ .shot{margin:0;border:1px solid #ead9e2;break-inside:avoid}
+ .shot img{height:92mm;object-fit:cover}
+ .friends .wrap{grid-template-columns:minmax(0,1fr)}
+ .gif{padding-bottom:0;box-shadow:none;border:6px solid #ffd23f;background:none}
+ .gif img{width:100%;display:block}
+ .finale{min-height:0;padding-top:16mm;padding-bottom:12mm}
+ .gal h2{margin-bottom:8mm}
+ .card,.cakebox{break-inside:avoid;backdrop-filter:none}
+ footer{padding:18px 16px}
+}
+.ponly{display:none}
+.plink{color:var(--lemon2);font-weight:700;font-size:15px;margin:14px 0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -217,6 +246,7 @@ footer a{color:var(--lemon)}
    <figure class="pol b"><img src="photos/p8.jpg" alt="Priti in a red convocation gown holding yellow roses"><figcaption>pila phool</figcaption></figure>
   </div>
  </div>
+ <p class="plink ponly">Open the live version, with music and the cake to blow: tarang2602-arch.github.io/priti-birthday</p>
  <svg class="garland" id="garland" aria-hidden="true"></svg>
 </header>
 
@@ -267,7 +297,7 @@ footer a{color:var(--lemon)}
    <div class="yt"><div id="yt"></div></div>
    <p class="note">The Friends theme plays right after Happy Birthday. If your phone blocks it, tap "Friends theme" at the bottom.</p>
   </div>
-  <div class="gif"><iframe src="https://giphy.com/embed/Kg2tFStNdUsOmxv2GC" title="Joey on his 30th birthday shouting Why God why" allowfullscreen loading="lazy"></iframe></div>
+  <div class="gif"><img class="ponly" src="https://media.giphy.com/media/Kg2tFStNdUsOmxv2GC/480w_s.jpg" alt="Joey on his 30th birthday shouting Why God why"><iframe src="https://giphy.com/embed/Kg2tFStNdUsOmxv2GC" title="Joey on his 30th birthday shouting Why God why" allowfullscreen loading="lazy"></iframe></div>
  </div>
 </section>
 
